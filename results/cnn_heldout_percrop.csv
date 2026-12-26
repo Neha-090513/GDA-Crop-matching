@@ -1,0 +1,14 @@
+,held_out_fields,CNN (val-chosen alpha=0.0),CNN (alpha=0),RF setup 2
+Wheat,474,0.68,0.68,0.75
+Mustard,194,0.28,0.28,0.41
+Lentil,14,0.03,0.03,0.06
+Fallow,381,0.68,0.68,0.75
+Green pea,4,0.06,0.06,0.0
+Sugarcane,27,0.17,0.17,0.23
+Garlic,10,0.05,0.05,0.05
+Maize,59,0.81,0.81,0.73
+Gram,12,0.28,0.28,0.27
+Coriander,2,0.0,0.0,0.0
+Potato,9,0.0,0.0,0.0
+Berseem,1,0.0,0.0,0.0
+Rice,16,0.09,0.09,0.04

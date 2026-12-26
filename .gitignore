@@ -1,0 +1,8 @@
+data/
+clean/
+*.zip
+*.pkl
+*.npz
+*.tif
+*.log
+.ipynb_checkpoints/

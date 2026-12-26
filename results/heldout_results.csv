@@ -1,0 +1,4 @@
+setup,n_features,macro_F1,CI_low,CI_high,accuracy,crops_predicted
+1. Full-field means (12 bands+5 idx),17,0.2572,0.2317,0.3102,0.586,13
+2. Interior means (12 bands+5 idx),17,0.2541,0.2341,0.3044,0.6143,13
+"3. Interior means, 5 bands only",5,0.244,0.222,0.295,0.5902,13

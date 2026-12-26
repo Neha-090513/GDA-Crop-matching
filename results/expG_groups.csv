@@ -1,0 +1,11 @@
+feature_set,n_features,macro_F1,F1_std,accuracy,crops_detected
+"Visible (B2,B3,B4)",3,0.2219,0.0011,0.4939,12
+"Red-edge (B5,B6,B7)",3,0.2194,0.0019,0.4731,10
+"NIR (B8,B8A)",2,0.1104,0.0058,0.2567,13
+"SWIR (B11,B12)",2,0.1832,0.0011,0.4143,12
+Visible+NIR,4,0.2458,0.0016,0.5156,11
+Visible+RedEdge+NIR,8,0.2605,0.0037,0.5326,11
+"All except B01,B09",10,0.2653,0.0075,0.54,13
+All 12 bands,12,0.2662,0.0013,0.5457,11
+Indices only,5,0.2243,0.0025,0.5007,11
+Bands + indices,17,0.2755,0.0019,0.5418,13

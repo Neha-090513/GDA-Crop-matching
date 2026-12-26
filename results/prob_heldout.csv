@@ -1,0 +1,4 @@
+model,log_loss,LL_low,LL_high,brier,calib_error(ECE),accuracy,macro_F1
+Prior (no features),1.5387,1.4932,1.5882,0.7177,0.0318,0.394,0.0435
+RF raw,0.9281,0.8628,0.9978,0.4261,0.0487,0.6883,0.2217
+Ensemble (HGB+LR+RFcal),0.8934,0.8398,0.951,0.4188,0.0655,0.6891,0.2191

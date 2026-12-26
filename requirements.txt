@@ -1,0 +1,12 @@
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+tqdm
+rasterio
+torch
+imbalanced-learn
+catboost
+lightgbm
+xgboost

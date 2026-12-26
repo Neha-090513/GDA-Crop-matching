@@ -1,0 +1,7 @@
+feature_set,n_features,macro_F1,F1_std,diff_vs_baseline,diff_std,accuracy,crops_detected
+Baseline: full-field means,17,0.2755,0.0019,0.0,0.0,0.5418,13
+Interior means (eroded),17,0.2802,0.0016,0.0048,0.0009,0.5455,13
+Interior means + texture,23,0.2741,0.0037,-0.0014,0.0047,0.5562,12
+Interior means + shape,19,0.2785,0.0041,0.003,0.0027,0.5582,13
+Interior means + texture + shape,25,0.2786,0.0029,0.0031,0.0027,0.5686,12
+Interior mean+std + texture + shape,39,0.2677,0.0049,-0.0078,0.0054,0.575,11
