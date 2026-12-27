@@ -9,7 +9,7 @@ pip install -r requirements.txt   # first time only
 python main.py
 ```
 
-`main.py` trains the final model on `data/train_fields.csv`, tests it on two sample datasets (`data/sample_1.csv` and `data/sample_2.csv`, taken from held-out fields), prints accuracy, log loss and crop area, and saves predictions in `outputs/`. No GPU or Google Drive is needed.
+`main.py` trains the final model on `data/train_fields.csv`, tests it on two sample datasets (`data/sample_1.csv` and `data/sample_2.csv`, taken from held-out fields), prints accuracy, log loss and crop area, and saves predictions in `outputs/`
 
 
 ## Key results (1,203 held-out fields, 13 classes)
