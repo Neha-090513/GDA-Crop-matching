@@ -1,0 +1,6 @@
+{
+  "train_file": "data/train_fields.csv",
+  "sample_files": ["data/sample_1.csv", "data/sample_2.csv"],
+  "output_folder": "outputs",
+  "seed": 0
+}
