@@ -1,38 +1,84 @@
-# Crop type mapping from Sentinel-2 imagery
+# Crop Type Mapping from Sentinel-2 Imagery 🌾
 
-Predicts the crop grown in each farm field, with probabilities, and estimates crop area.
+Predicts which of **13 crop classes** grows in each farm field from a single-date satellite image, gives a probability for every class, and estimates crop area.
+
+## Key results (1,203 held-out fields, 13 classes)
+
+| Method | Accuracy | Log loss (lower is better) |
+|---|---|---|
+| No image features | 39.4% | 1.539 |
+| Random Forest | 68.8% | 0.928 |
+| **Final model (4-model average)** | **69.2%** | **0.891** |
+
+**Final model:** the equal-weight average of HistGradientBoosting, Logistic Regression, a calibrated Random Forest and CatBoost.
+
+## Pipeline
+
+```
+Sentinel-2 chips (12 bands) + field boundaries
+  -> average each field's inner pixels (12 bands + NDVI, NDRE, NDWI, NDMI, NDBI)
+  -> split by chip (development / held-out, about 80 / 20)
+  -> 4 models -> average their probabilities
+  -> crop per field, crop area in hectares, maps
+```
+
+## Models compared (cross-validation on development data)
+
+| Model | Log loss |
+|---|---|
+| CatBoost | 1.078 |
+| Random Forest (calibrated) | 1.092 |
+| XGBoost | 1.098 |
+| Extra Trees | 1.107 |
+| LightGBM | 1.116 |
+| HistGradientBoosting | 1.141 |
+| Logistic Regression | 1.182 |
+| **4-model average** | **1.076** |
+
+A small U-Net was also tested. It reached 52.6% accuracy on the held-out fields and is not part of the final model.
+
+## Crop area estimates (held-out fields, hectares)
+
+Adding up each field's probabilities was much closer than counting only the top prediction for Wheat, Mustard and Sugarcane, and similar for Fallow and Maize.
+
+| Crop | True | From probabilities | From top prediction |
+|---|---|---|---|
+| Wheat | 160.3 | 160.8 | 215.2 |
+| Mustard | 97.4 | 86.6 | 72.4 |
+| Fallow | 79.3 | 80.3 | 79.1 |
+| Maize | 17.9 | 17.4 | 17.5 |
+| Sugarcane | 8.5 | 8.3 | 1.2 |
+
+## Extra experiment: 7 classes
+
+The main work and the final model use 13 classes. We also tried 7 classes (Wheat, Mustard, Fallow, Sugarcane, Maize, Rice, Other) as an extra experiment. Accuracy stayed about the same (around 69%).
 
 ## Data
-AgriFieldNet competition dataset: single-date Sentinel-2 chips (256 x 256, 12 bands) with field IDs and crop labels.
-Source: `https://radiantearth.blob.core.windows.net/mlhub/ref_agrifieldnet_competition_v1`
-The data is not included here. See its README and documentation for licence and citation terms.
 
-## Method
-- Field-level means of 12 bands and 5 indices (NDVI, NDRE, NDWI, NDMI, NDBI), using inner pixels
-- Development / held-out split by chip (about 80 / 20)
-- Random Forest, HistGradientBoosting, Logistic Regression, CatBoost, XGBoost, LightGBM, Extra Trees and a small U-Net
+[AgriFieldNet competition dataset](https://github.com/radiantearth/model_ecaas_agrifieldnet_gold): single-date Sentinel-2 chips (256 x 256 pixels, 10 m, 12 bands) with field IDs and crop labels.
+Download source: `https://radiantearth.blob.core.windows.net/mlhub/ref_agrifieldnet_competition_v1`
+The data is not included here. See the dataset documentation for licence and citation terms.
 
-## Held-out results (1,203 fields)
-| Task | Model | Log loss | Accuracy | Macro-F1 |
-|---|---|---|---|---|
-| 13 classes | HGB + LogReg + calibrated RF | 0.893 | 68.9% | 0.219 |
-| 7 classes | XGBoost | 0.859 | 69.3% | 0.418 |
-| 7 classes | Extra Trees | 0.852 | 68.7% | 0.427 |
-| 7 classes | Trees + U-Net | 0.828 | not reported | 0.407 |
+Classes: Wheat, Mustard, Lentil, Fallow, Green pea, Sugarcane, Garlic, Maize, Gram, Coriander, Potato, Berseem, Rice.
+All datasets used in this project (raw and cleaned) are available in this Google Drive folder: https://drive.google.com/drive/folders/1SmqVr9CpWixDFoA639WIpgWIA1Lmr3JE?usp=drive_link
 
-7 classes: Wheat, Mustard, Fallow, Sugarcane, Maize, Rice, Other.
+## How to run (Google Colab)
+
+Set `PROJECT` in the setup cell of each notebook to your Drive folder, then run in order:
+
+| Notebook | What it does |
+|---|---|
+| `01_data_download_cleaning` | Downloads and cleans the data |
+| `02_features_and_split` | Splits by chip and builds field features |
+| `03_band_experiments` | Tests which bands matter |
+| `04_models` (GPU) | Compares the models |
+| `05_area_and_maps` | Trains the final model, estimates area, draws maps |
 
 ![Held-out map](figures/pmap_heldout.png)
 
-## How to run (Google Colab)
-Set `PROJECT` in the setup cell of each notebook to your Drive folder, then run in order:
-1. `01_data_download_cleaning`
-2. `02_features_and_split`
-3. `03_band_experiments`
-4. `04_models` (GPU)
-5. `05_area_and_maps`
-
 ## Limitations
-- Rare crops are predicted poorly.
+
+- Accuracy differs by crop: Wheat 87.8%, Maize 86.4%, Fallow 78.2%, but Mustard 34.0% (often predicted as Wheat) and Sugarcane 3.7%.
+- Crops with very few fields are rarely predicted correctly.
 - The held-out set was evaluated several times during development, so results may be optimistic.
-- The code that produced the saved `seven_class` results (used by one cell in notebook 4) is not included.
+- Only one image date and one dataset region were used.
