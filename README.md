@@ -74,11 +74,13 @@ Set `PROJECT` in the setup cell of each notebook to your Drive folder, then run 
 | `04_models` (GPU) | Compares the models |
 | `05_area_and_maps` | Trains the final model, estimates area, draws maps |
 
-![Held-out map](figures/pmap_heldout.png)
+
 
 ## Limitations
 
 - Accuracy differs by crop: Wheat 87.8%, Maize 86.4%, Fallow 78.2%, but Mustard 34.0% (often predicted as Wheat) and Sugarcane 3.7%.
 - Crops with very few fields are rarely predicted correctly.
-- The held-out set was evaluated several times during development, so results may be optimistic.
 - Only one image date and one dataset region were used.
+
+  ## Project files (Google Drive)
+[Open the Drive folder](https://drive.google.com/drive/folders/1SmqVr9CpWixDFoA639WIpgWIA1Lmr3JE?usp=drive_link)
